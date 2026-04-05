@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía Interactiva — UDL en Educación Tecnológica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        /* ===========================
+           RESET Y VARIABLES GLOBALES
+           =========================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2C3E50;
+            --secondary: #3498DB;
+            --accent: #27AE60;
+            --bg: #F4F6F9;
+            --card: #FFFFFF;
+            --text: #2C3E50;
+            --text-muted: #5D6D7E;
+            --border: #DFE6ED;
+            --radius: 18px;
+            --shadow-rest: 0 1px 4px rgba(44,62,80,0.05), 0 4px 16px rgba(44,62,80,0.04);
+            --shadow-hover: 0 12px 40px rgba(44,62,80,0.1), 0 4px 14px rgba(52,152,219,0.08);
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ===========================
+           FONDO DECORATIVO (capas)
+           =========================== */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::before {
+            top: -180px;
+            right: -120px;
+            width: 520px;
+            height: 520px;
+            background: radial-gradient(circle, rgba(52,152,219,0.07) 0%, transparent 70%);
+        }
+
+        body::after {
+            bottom: -140px;
+            left: -100px;
+            width: 440px;
+            height: 440px;
+            background: radial-gradient(circle, rgba(39,174,96,0.055) 0%, transparent 70%);
+        }
+
+        /* ===========================
+           HEADER
+           =========================== */
+        header {
+            text-align: center;
+            padding: 3.5rem 1.5rem 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-tag {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: linear-gradient(135deg, rgba(52,152,219,0.1), rgba(39,174,96,0.08));
+            border: 1px solid rgba(52,152,219,0.18);
+            border-radius: 100px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--secondary);
+            margin-bottom: 1.2rem;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 900;
+            font-size: clamp(1.7rem, 5vw, 2.75rem);
+            color: var(--primary);
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .subtitle {
+            margin-top: 0.8rem;
+            font-size: clamp(0.88rem, 2vw, 1.05rem);
+            color: var(--text-muted);
+            font-weight: 400;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .header-rule {
+            display: block;
+            width: 56px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            margin: 1.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* ===========================
+           MAIN Y LISTA
+           =========================== */
+        main {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0.5rem 1.25rem 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        ol {
+            list-style: none;
+            counter-reset: step;
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        /* ===========================
+           ITEM — animación de entrada
+           =========================== */
+        li {
+            counter-increment: step;
+            opacity: 0;
+            transform: translateY(28px);
+            animation: slideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        li:nth-child(1) { animation-delay: 0.12s; }
+        li:nth-child(2) { animation-delay: 0.24s; }
+        li:nth-child(3) { animation-delay: 0.36s; }
+        li:nth-child(4) { animation-delay: 0.48s; }
+        li:nth-child(5) { animation-delay: 0.60s; }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===========================
+           TARJETA (dos columnas)
+           =========================== */
+        .item-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.4rem 1.15rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-rest);
+            position: relative;
+            transition:
+                transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.35s ease;
+        }
+
+        /* Tablet+ : disposición horizontal */
+        @media (min-width: 600px) {
+            .item-card {
+                flex-direction: row;
+                align-items: flex-start;
+                gap: 1.5rem;
+                padding: 1.5rem 1.75rem;
+            }
+        }
+
+        /* Hover / Focus */
+        li:hover .item-card,
+        li:focus-within .item-card {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(52,152,219,0.28);
+        }
+
+        .item-card:focus-visible {
+            outline: 2px solid var(--secondary);
+            outline-offset: 3px;
+        }
+
+        /* ===========================
+           CONTENEDOR DEL ÍCONO
+           =========================== */
+        .icon-wrapper {
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .icon-container {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: rgba(52,152,219,0.07);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.65s ease, box-shadow 0.4s ease 0.15s;
+        }
+
+        @media (min-width: 600px) {
+            .icon-container {
+                width: 80px;
+                height: 80px;
+            }
+        }
+
+        li:hover .icon-container {
+            background: rgba(52,152,219,0.18);
+            box-shadow: 0 0 0 4px rgba(39,174,96,0.18);
+        }
+
+        /* ----------------------------------
+           EFECTO PRINCIPAL — Semicírculo
+           que rota para completar el fondo
+           ---------------------------------- */
+        .icon-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            /* conic-gradient: semicírculo superior relleno */
+            background: conic-gradient(
+                from -90deg,
+                var(--secondary) 0deg,
+                var(--secondary) 180deg,
+                transparent 180deg,
+                transparent 360deg
+            );
+            transform: rotate(0deg);
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 1;
+        }
+
+        /* Al hacer hover, el semicírculo rota 180°
+           y barre el color hacia la mitad inferior */
+        li:hover .icon-container::before {
+            transform: rotate(180deg);
+        }
+
+        /* ----------------------------------
+           EFECTO SECUNDARIO — Anillo
+           decorativo con ::after
+           ---------------------------------- */
+        .icon-container::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 2.5px solid transparent;
+            transition: border-color 0.45s ease 0.2s, transform 0.5s ease;
+            z-index: 0;
+        }
+
+        li:hover .icon-container::after {
+            border-color: var(--accent);
+            transform: scale(1.08);
+        }
+
+        /* Emoji (encima de los pseudoelementos) */
+        .icon-emoji {
+            font-size: 1.65rem;
+            position: relative;
+            z-index: 2;
+            line-height: 1;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @media (min-width: 600px) {
+            .icon-emoji { font-size: 2rem; }
+        }
+
+        li:hover .icon-emoji {
+            transform: scale(1.18);
+        }
+
+        /* Badge numérico */
+        .num-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 24px;
+            height: 24px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            box-shadow: 0 2px 8px rgba(39,174,96,0.35);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        li:hover .num-badge {
+            transform: scale(1.15) rotate(-10deg);
+        }
+
+        /* ===========================
+           BLOQUE DE TEXTO
+           =========================== */
+        .text-block {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            padding: 0.5rem 0.75rem;
+            margin: -0.5rem -0.75rem;
+        }
+
+        /* Resaltado animado — barrido lateral */
+        .text-block::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                110deg,
+                rgba(52,152,219,0.055) 0%,
+                rgba(39,174,96,0.045) 45%,
+                rgba(52,152,219,0.055) 100%
+            );
+            transform: translateX(-105%);
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            border-radius: 10px;
+            z-index: 0;
+        }
+
+        li:hover .text-block::before {
+            transform: translateX(0);
+        }
+
+        .text-block > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===========================
+           TÍTULO DEL ÍTEM
+           =========================== */
+        .item-title {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700;
+            font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+            color: var(--primary);
+            line-height: 1.35;
+            margin-bottom: 0.35rem;
+            transition: color 0.3s ease;
+            display: inline-block;
+        }
+
+        li:hover .item-title {
+            color: var(--secondary);
+        }
+
+        /* ----------------------------------
+           EFECTO SECUNDARIO — Línea ondulada
+           SVG en base64 bajo el título
+           ---------------------------------- */
+        .item-title::after {
+            content: '';
+            display: block;
+            height: 8px;
+            width: 0;
+            margin-top: 4px;
+            /* SVG ondulada codificado en base64 */
+            background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iOCIgdmlld0JveD0iMCAwIDIwMCA4Ij48cGF0aCBkPSJNMCw0IEMxNi42NywwIDMzLjMzLDggNTAsNCBDNjYuNjcsMCA4My4zMyw4IDEwMCw0IEMxMTYuNjcsMCAxMzMuMzMsOCAxNTAsNCBDMTY2LjY3LDAgMTgzLjMzLDggMjAwLDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI3QUU2MCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=");
+            background-repeat: repeat-x;
+            background-size: 200px 8px;
+            background-position: 0 0;
+            transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Al hacer hover: se expande y la onda se desplaza */
+        li:hover .item-title::after {
+            width: 100%;
+            animation: waveSlide 1.2s linear infinite;
+        }
+
+        @keyframes waveSlide {
+            from { background-position: 0 0; }
+            to   { background-position: 200px 0; }
+        }
+
+        /* ===========================
+           DESCRIPCIÓN
+           =========================== */
+        .item-desc {
+            font-size: clamp(0.82rem, 1.8vw, 0.93rem);
+            color: var(--text-muted);
+            line-height: 1.72;
+            font-weight: 400;
+        }
+
+        /* ===========================
+           FOOTER
+           =========================== */
+        footer {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        footer::before {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, var(--border) 30%, var(--border) 70%, transparent 100%);
+            margin-bottom: 1.5rem;
+        }
+
+        footer p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.85;
+            text-align: center;
+        }
+
+        .footer-source {
+            font-style: italic;
+        }
+
+        .footer-author {
+            margin-top: 0.35rem;
+            font-weight: 600;
+            color: var(--primary);
+            font-style: normal;
+        }
+
+        /* ===========================
+           ACCESIBILIDAD — movimiento reducido
+           =========================== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            li {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ HEADER ============ -->
+    <header>
+        <span class="header-tag">Infografía Interactiva</span>
+        <h1>Diseño Universal para el Aprendizaje</h1>
+        <p class="subtitle">Cinco pilares clave para la inclusión y equidad en la educación tecnológica</p>
+        <span class="header-rule" aria-hidden="true"></span>
+    </header>
+
+    <!-- ============ LISTA PRINCIPAL ============ -->
+    <main>
+        <ol aria-label="Pilares del Diseño Universal para el Aprendizaje en educación tecnológica">
+
+            <!-- Ítem 1 -->
+            <li>
+                <article class="item-card" tabindex="0" aria-label="Pilar 1: Diseño Universal para el Aprendizaje UDL">
+                    <div class="icon-wrapper">
+                        <div class="icon-container">
+                            <span class="num-badge" aria-hidden="true">1</span>
+                            <span class="icon-emoji" aria-hidden="true">🧬</span>
+                        </div>
+                    </div>
+                    <div class="text-block">
+                        <h2 class="item-title">Diseño Universal para el Aprendizaje (UDL)</h2>
+                        <p class="item-desc">Marco pedagógico flexible que elimina barreras ofreciendo múltiples formas de representación para todos los estudiantes.</p>
+                    </div>
+                </article>
+            </li>
+
+            <!-- Ítem 2 -->
+            <li>
+                <article class="item-card" tabindex="0" aria-label="Pilar 2: Metodología Use-Modify-Create UMC">
+                    <div class="icon-wrapper">
+                        <div class="icon-container">
+                            <span class="num-badge" aria-hidden="true">2</span>
+                            <span class="icon-emoji" aria-hidden="true">🛠️</span>
+                        </div>
+                    </div>
+                    <div class="text-block">
+                        <h2 class="item-title">Metodología Use-Modify-Create (UMC)</h2>
+                        <p class="item-desc">Estrategia donde los alumnos usan, modifican y crean proyectos propios, reduciendo la carga cognitiva.</p>
+                    </div>
+                </article>
+            </li>
+
+            <!-- Ítem 3 -->
+            <li>
+                <article class="item-card" tabindex="0" aria-label="Pilar 3: Impacto en Estudiantes con NEE">
+                    <div class="icon-wrapper">
+                        <div class="icon-container">
+                            <span class="num-badge" aria-hidden="true">3</span>
+                            <span class="icon-emoji" aria-hidden="true">📈</span>
+                        </div>
+                    </div>
+                    <div class="text-block">
+                        <h2 class="item-title">Impacto en Estudiantes con NEE</h2>
+                        <p class="item-desc">Las tareas adaptadas con UDL mejoran significativamente el rendimiento en alumnos con necesidades educativas especiales.</p>
+                    </div>
+                </article>
+            </li>
+
+            <!-- Ítem 4 -->
+            <li>
+                <article class="item-card" tabindex="0" aria-label="Pilar 4: Desarrollo de Competencias Digitales">
+                    <div class="icon-wrapper">
+                        <div class="icon-container">
+                            <span class="num-badge" aria-hidden="true">4</span>
+                            <span class="icon-emoji" aria-hidden="true">💻</span>
+                        </div>
+                    </div>
+                    <div class="text-block">
+                        <h2 class="item-title">Desarrollo de Competencias Digitales</h2>
+                        <p class="item-desc">Fortalece habilidades sintácticas, pensamiento algorítmico, creatividad y aplicación interdisciplinaria.</p>
+                    </div>
+                </article>
+            </li>
+
+            <!-- Ítem 5 -->
+            <li>
+                <article class="item-card" tabindex="0" aria-label="Pilar 5: Inclusión y Equidad Digital">
+                    <div class="icon-wrapper">
+                        <div class="icon-container">
+                            <span class="num-badge" aria-hidden="true">5</span>
+                            <span class="icon-emoji" aria-hidden="true">🌍</span>
+                        </div>
+                    </div>
+                    <div class="text-block">
+                        <h2 class="item-title">Inclusión y Equidad Digital</h2>
+                        <p class="item-desc">Garantiza que todos los estudiantes participen en igualdad de condiciones en la educación tecnológica.</p>
+                    </div>
+                </article>
+            </li>
+
+        </ol>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+        <p class="footer-source">Fuente: Making Computer Science Accessible through Universal Design for Learning in Inclusive Education - DOI: 10.3991/ijep.v14i5.48811</p>
+        <p class="footer-author">Diseñado por: [Raucana Yasuri]</p>
+    </footer>
+
+</body>
+</html>
